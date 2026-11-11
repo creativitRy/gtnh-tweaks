@@ -22,14 +22,14 @@ export default defineTweak({
     if (version === gtnhVersionIds.v2_9_0) {
       return [
         {
-          filename: '.minecraft/resourcepacks/Modernity-2.9.x-fa35a3d.zip',
+          filename: '.minecraft/resourcepacks/Modernity-29x-1650c31.zip',
           description: 'Resourcepack',
-          url: 'https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-2.9.x-2026-10-26/Modernity-2.9.x-fa35a3d.zip',
+          url: 'https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-11-10/Modernity-29x-1650c31.zip',
         },
         {
-          filename: '.minecraft/mods/MyCTMLib-1.4.3-29x.jar',
+          filename: '.minecraft/mods/MyCTMLib-1.4.4-290.jar',
           description: 'Connected textures mod',
-          url: 'https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-2.9.x-2026-10-26/MyCTMLib-1.4.3-29x.jar',
+          url: 'https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-11-10/MyCTMLib-1.4.4-290.jar',
         },
       ];
     }
