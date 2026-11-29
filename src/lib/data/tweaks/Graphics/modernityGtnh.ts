@@ -16,10 +16,11 @@ export default defineTweak({
     gtnhVersionIds.v2_8_3,
     gtnhVersionIds.v2_8_4,
     gtnhVersionIds.v2_9_0,
+    gtnhVersionIds.v2_9_2,
   ],
   followsStargateRules: true,
   filesToDownload: version => {
-    if (version === gtnhVersionIds.v2_9_0) {
+    if (version === gtnhVersionIds.v2_9_0 || version === gtnhVersionIds.v2_9_2) {
       return [
         {
           filename: '.minecraft/resourcepacks/Modernity-29x-1650c31.zip',

@@ -16,10 +16,11 @@ export default defineTweak({
     gtnhVersionIds.v2_8_3,
     gtnhVersionIds.v2_8_4,
     gtnhVersionIds.v2_9_0,
+    gtnhVersionIds.v2_9_2,
   ],
   followsStargateRules: true,
   filesToDownload: version => {
-    if (version === gtnhVersionIds.v2_9_0) {
+    if (version === gtnhVersionIds.v2_9_0 || version === gtnhVersionIds.v2_9_2) {
       return [
         {
           filename: '.minecraft/mods/journeymap-1.7.10-5.2.23-unlimited.jar',
@@ -38,7 +39,7 @@ export default defineTweak({
     ];
   },
   filesToDelete: version =>
-    version === gtnhVersionIds.v2_9_0
+    version === gtnhVersionIds.v2_9_0 || version === gtnhVersionIds.v2_9_2
       ? ['.minecraft/mods/journeymap-1.7.10-5.2.23-fairplay.jar']
       : ['.minecraft/mods/journeymap-1.7.10-5.2.10-fairplay.jar'],
   onDownload: async () => {},

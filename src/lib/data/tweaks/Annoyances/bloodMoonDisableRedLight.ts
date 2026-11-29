@@ -5,7 +5,7 @@ export default defineTweak({
   name: 'Disable Blood Moon Red Light',
   description: 'Disables the annoying red tinted light during blood moons.',
   icon: { kind: 'emoji', value: '🌘' },
-  supportedVersions: [gtnhVersionIds.v2_9_0],
+  supportedVersions: [gtnhVersionIds.v2_9_0, gtnhVersionIds.v2_9_2],
   followsStargateRules: true,
   onDownload: async (_config, downloadCtx) => {
     await downloadCtx.patchFile(
