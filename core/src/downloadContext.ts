@@ -93,7 +93,7 @@ export class DownloadContext {
  
      # Adds chat colors/rank-specific syntax. [default: true]
      B:override_chat=true
-}`,
+`,
       );
     }
     const filePath = '.minecraft/serverutilities/server/ranks.txt';
