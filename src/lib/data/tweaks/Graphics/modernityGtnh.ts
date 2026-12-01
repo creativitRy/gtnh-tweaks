@@ -21,16 +21,17 @@ export default defineTweak({
   followsStargateRules: true,
   filesToDownload: version => {
     if (version === gtnhVersionIds.v2_9_0 || version === gtnhVersionIds.v2_9_2) {
+      const myCtmLibJar = version === gtnhVersionIds.v2_9_0 ? 'MyCTMLib-1.4.7-290.jar' : 'MyCTMLib-1.4.9-291.jar';
       return [
         {
-          filename: '.minecraft/resourcepacks/Modernity-29x-1650c31.zip',
+          filename: '.minecraft/resourcepacks/Modernity-29x-0091c77.zip',
           description: 'Resourcepack',
-          url: 'https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-11-10/Modernity-29x-1650c31.zip',
+          url: 'https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-11-30/Modernity-29x-0091c77.zip',
         },
         {
-          filename: '.minecraft/mods/MyCTMLib-1.4.4-290.jar',
+          filename: `.minecraft/mods/${myCtmLibJar}`,
           description: 'Connected textures mod',
-          url: 'https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-11-10/MyCTMLib-1.4.4-290.jar',
+          url: `https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-11-30/${myCtmLibJar}`,
         },
       ];
     }
