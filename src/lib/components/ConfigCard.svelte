@@ -106,7 +106,7 @@
 </BaseCard>
 
 <style lang="scss">
-  @use '$lib/styles/mixins' as mixins;
+  @use '../styles/mixins' as mixins;
 
   .controls {
     background: var(--surface-2);

@@ -4,8 +4,7 @@
   "version": "0.0.1",
   "repository": "https://github.com/creativitRy/gtnh-tweaks",
   "workspaces": [
-    "core",
-    "scripts/*"
+    "core"
   ],
   "type": "module",
   "scripts": {
@@ -23,7 +22,6 @@
     "@eslint/compat": "^1.4.1",
     "@eslint/js": "^9.39.5",
     "@iconify/svelte": "^5.2.4",
-    "@sveltejs/adapter-auto": "^7.0.1",
     "@sveltejs/adapter-static": "^3.0.10",
     "@sveltejs/kit": "^2.70.3",
     "@sveltejs/vite-plugin-svelte": "^6.2.4",

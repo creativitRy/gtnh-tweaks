@@ -276,7 +276,7 @@
 </div>
 
 <style lang="scss">
-  @use '$lib/styles/mixins' as mixins;
+  @use '../lib/styles/mixins' as mixins;
 
   .app-container {
     display: flex;

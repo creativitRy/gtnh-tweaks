@@ -1,6 +1,6 @@
-@use '$lib/styles/tokens' as tokens;
-@use '$lib/styles/mixins' as mixins;
-@use '$lib/styles/reset';
+@use './lib/styles/tokens' as tokens;
+@use './lib/styles/mixins' as mixins;
+@use './lib/styles/reset';
 
 body {
   background: var(--bg);

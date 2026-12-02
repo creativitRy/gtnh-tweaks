@@ -53,7 +53,7 @@
 </svelte:element>
 
 <style lang="scss">
-  @use '$lib/styles/mixins' as mixins;
+  @use '../styles/mixins' as mixins;
 
   .card {
     @include mixins.card-pane();
