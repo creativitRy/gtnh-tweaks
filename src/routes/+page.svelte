@@ -11,12 +11,12 @@
     updateUrl,
     validationState,
     zipProgress,
-  } from '$lib/stores/appState';
-  import { browser } from '$app/environment';
+  } from '#lib/stores/appState.ts';
+  import { browser } from '$app/env';
   import { GTNH_VERSIONS, GTNH_VERSIONS_LOOKUP } from '@gtnh-tweaks/core';
-  import TweakCard from '$lib/components/TweakCard.svelte';
-  import ConfigCard from '$lib/components/ConfigCard.svelte';
-  import { ALL_TWEAKS } from '$lib/data/tweaks';
+  import TweakCard from '#lib/components/TweakCard.svelte';
+  import ConfigCard from '#lib/components/ConfigCard.svelte';
+  import { ALL_TWEAKS } from '#lib/data/tweaks.ts';
   import type { ModToDownload, TweakDef } from '@gtnh-tweaks/core';
   import Icon from '@iconify/svelte';
   import type { PageServerData } from './$types';
@@ -130,8 +130,10 @@
             Stargate
             <a href="https://gtnh.miraheze.org/wiki/Stargate#Discord_Role_Requirements" target="_blank">Ru</a><a
               href="https://docs.google.com/document/d/1Iww1FNLkCuun6s6LW7Q6_1Z1aldtxYeRxYOeq_P-vK8/edit?tab=t.0"
-              target="_blank">les</a
-            > (SG) Only
+              target="_blank"
+            >
+              les
+            </a> (SG) Only
           </label>
         </div>
 
@@ -252,8 +254,10 @@
           <br />
           <br />1. Install GTNH v{$selectedVersion} for Java 17-25. Java 8 or CurseForge are NOT supported. (<a
             href="https://www.gtnewhorizons.com/version-history/"
-            target="_blank">link</a
-          >, <a href="https://gtnh.miraheze.org/wiki/Installing_and_Migrating" target="_blank">instructions</a>)
+            target="_blank"
+          >
+            link
+          </a>, <a href="https://gtnh.miraheze.org/wiki/Installing_and_Migrating" target="_blank">instructions</a>)
           <br />2. Download the generated gtnh-tweaks.zip file.
           <br />3. Unzip the zip file such that the .minecraft folder is overwritten (there should be a gtnh-changes.txt
           file next to GregTech_de_DE.lang file)

@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { TweakDef } from '@gtnh-tweaks/core';
-  import { selections } from '$lib/stores/appState';
-  import BaseCard from '$lib/components/BaseCard.svelte';
+  import { selections } from '#lib/stores/appState.ts';
+  import BaseCard from '#lib/components/BaseCard.svelte';
 
   export let tweak: TweakDef;
 

@@ -1,6 +1,6 @@
 import { derived, get, writable } from 'svelte/store';
-import { ALL_TWEAKS } from '$lib/data/tweaks';
-import { FrontendDownloadContext } from '$lib/frontendDownloadContext';
+import { ALL_TWEAKS } from '#lib/data/tweaks.ts';
+import { FrontendDownloadContext } from '#lib/frontendDownloadContext.ts';
 import {
   type ConfigValue,
   DEFAULT_VERSION_ID,
@@ -11,9 +11,9 @@ import {
   type TweakId,
   type VersionId,
 } from '@gtnh-tweaks/core';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { saveAs } from 'file-saver';
-import { replaceState } from '$app/navigation';
+import { goto } from '$app/navigation';
 import { tick } from 'svelte';
 import brotliPromise from 'brotli-wasm';
 import { base64ToBytes, bytesToBase64 } from 'byte-base64';
@@ -123,7 +123,7 @@ async function updateUrlImpl(s: SelectedTweaksMap, v: string, sg: boolean): Prom
 
   const newUrl = `${window.location.pathname}?${params.toString()}`;
   await tick();
-  replaceState(newUrl, {});
+  await goto(newUrl, { shallow: true, replace: true, state: {} });
 }
 
 export async function loadFromUrl() {
