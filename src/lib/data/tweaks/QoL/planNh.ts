@@ -11,12 +11,28 @@ export default defineTweak({
   },
   supportedVersions: [gtnhVersionIds.v2_9_0, gtnhVersionIds.v2_9_2],
   followsStargateRules: true,
-  filesToDownload: () => [
+  configs: {
+    openInSeparateWindow: {
+      type: 'checkbox',
+      label: 'Open in separate window',
+      default: false,
+    },
+  },
+  filesToDownload: (_version, config) => [
     {
       filename: '.minecraft/mods/plannh-0.3.6.jar',
       description: 'Mod',
       url: 'https://github.com/GTNewHorizons/PlanNH/releases/download/0.3.6/plannh-0.3.6.jar',
     },
+    ...(config.openInSeparateWindow
+      ? [
+          {
+            filename: '.minecraft/mods/offscreen-0.0.5.jar',
+            description: 'Separate window mod (Offscreen)',
+            url: 'https://github.com/GTNewHorizons/Offscreen/releases/download/0.0.5/offscreen-0.0.5.jar',
+          },
+        ]
+      : []),
   ],
   onDownload: async () => {},
 });
