@@ -3,6 +3,7 @@ import { defineTweak, gtnhVersionIds } from '@gtnh-tweaks/core';
 // noinspection JSUnusedGlobalSymbols
 export default defineTweak({
   name: 'Distant Horizons (Mod)',
+  link: 'https://github.com/GTNewHorizons/DistantHorizons',
   description: 'See farther.',
   icon: {
     kind: 'image',

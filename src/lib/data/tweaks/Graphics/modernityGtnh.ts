@@ -3,6 +3,7 @@ import { defineTweak, gtnhVersionIds } from '@gtnh-tweaks/core';
 // noinspection JSUnusedGlobalSymbols
 export default defineTweak({
   name: 'Modernity-GTNH (Resourcepack)',
+  link: 'https://github.com/ModernityGTNH/Modernity-GTNH',
   description: 'Resourcepack for modern textures. You need to select this resource pack manually ingame.',
   icon: {
     kind: 'image',

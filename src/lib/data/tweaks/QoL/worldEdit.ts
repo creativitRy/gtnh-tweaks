@@ -3,6 +3,7 @@ import { defineTweak, gtnhVersionIds } from '@gtnh-tweaks/core';
 // noinspection JSUnusedGlobalSymbols
 export default defineTweak({
   name: 'WorldEdit (Mod)',
+  link: 'https://github.com/GTNewHorizons/worldedit-gtnh',
   description:
     'Large-scale building mod. Stargate role-compatible if used for creative purposes and not for functional purposes.',
   icon: {

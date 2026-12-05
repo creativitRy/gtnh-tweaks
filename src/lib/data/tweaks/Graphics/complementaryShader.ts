@@ -3,6 +3,7 @@ import { defineTweak, gtnhVersionIds } from '@gtnh-tweaks/core';
 // noinspection JSUnusedGlobalSymbols
 export default defineTweak({
   name: 'Complementary Shaders - Reimagined',
+  link: 'https://modrinth.com/shader/complementary-reimagined',
   description: 'Shader, with tweaks to support hardcore darkness. You need to select this shader manually ingame.',
   icon: {
     kind: 'image',

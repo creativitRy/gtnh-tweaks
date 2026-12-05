@@ -35,18 +35,18 @@
     border-color: $selected-color;
   }
   &.selected:hover,
-  &:is(button).selected:hover {
+  &:is(button, .interactive).selected:hover {
     background: color-mix(in srgb, #{$selected-color} 8%, var(--surface));
     border-color: $selected-color;
   }
 }
 
 @mixin interactive-surface {
-  &:is(button) {
+  &:is(button, .interactive) {
     cursor: pointer;
     display: block;
   }
-  &:is(button):hover {
+  &:is(button, .interactive):hover {
     background: var(--surface-2);
     border-color: var(--border-strong);
   }

@@ -3,6 +3,7 @@ import { defineTweak, gtnhVersionIds } from '@gtnh-tweaks/core';
 // noinspection JSUnusedGlobalSymbols
 export default defineTweak({
   name: 'SharedProspecting (Mod)',
+  link: 'https://github.com/Lyfts/SharedProspecting',
   description:
     'Share VisualProspecting data between members of a ServerUtilities team. You can see ore veins that other players find. Enabled by default in v2.9+.',
   icon: { kind: 'emoji', value: '⛏️' },

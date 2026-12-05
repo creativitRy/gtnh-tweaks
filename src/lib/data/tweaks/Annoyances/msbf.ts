@@ -3,6 +3,7 @@ import { defineTweak } from '@gtnh-tweaks/core';
 // noinspection JSUnusedGlobalSymbols
 export default defineTweak({
   name: 'MouseSideButtonFix (Mod)',
+  link: 'https://github.com/asdflj/MouseSideButtonFix',
   description: 'Use mouse side buttons as a shortcut key. Other keys might need to be pressed for it to work properly.',
   icon: { kind: 'emoji', value: '🖱️' },
   supportedVersions: 'all',

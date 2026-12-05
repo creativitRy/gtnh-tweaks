@@ -3,6 +3,7 @@ import { defineTweak } from '@gtnh-tweaks/core';
 // noinspection JSUnusedGlobalSymbols
 export default defineTweak({
   name: 'LagGoggles (Mod)',
+  link: 'https://github.com/FalsePattern/LagGogglesLegacy',
   description:
     "Use to highlight tile entities based on their mspt lag. Red/orange is potentially problematic. Open/run with the 'Profile GUI' keybind.",
   icon: {

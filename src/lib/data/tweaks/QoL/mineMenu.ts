@@ -3,8 +3,8 @@ import { defineTweak } from '@gtnh-tweaks/core';
 // noinspection JSUnusedGlobalSymbols
 export default defineTweak({
   name: 'MineMenu (Mod)',
-  description:
-    'Instead of key binding conflicts, use a radial menu (https://www.curseforge.com/minecraft/mc-mods/minemenu)',
+  link: 'https://www.curseforge.com/minecraft/mc-mods/minemenu',
+  description: 'Instead of key binding conflicts, use a radial menu',
   icon: {
     kind: 'image',
     src: 'https://media.forgecdn.net/avatars/thumbnails/8/675/64/64/635409783199074139.png',

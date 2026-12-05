@@ -10,12 +10,20 @@
   export let statusClass: string = '';
   export let selected: boolean = false;
   export let hasConfigs: boolean = false;
+  export let link: string | undefined = undefined;
   export let sourceLink: string | undefined = undefined;
 
   $: sgStateDisplay = sgState === true ? 'Yes' : sgState === false ? 'No' : 'Depends';
 </script>
 
-<svelte:element this={as} class={`card ${statusClass} ${selected ? 'selected' : ''}`} {...$$restProps} on:click>
+<div
+  class={`card ${statusClass} ${selected ? 'selected' : ''} ${as === 'button' ? 'interactive' : ''}`}
+  {...as === 'div' ? $$restProps : {}}
+>
+  {#if as === 'button'}
+    <button type="button" class="card-overlay-btn" aria-label={name} aria-pressed={selected} {...$$restProps} on:click
+    ></button>
+  {/if}
   <div class="summary">
     <div class="icon-col">
       {#if icon.kind === 'image'}
@@ -27,7 +35,11 @@
     <div class="text-col">
       <div class="header">
         <h3>
-          {name}
+          {#if link}
+            <a href={link} target="_blank" rel="noreferrer">{name}</a>
+          {:else}
+            {name}
+          {/if}
           {#if hasConfigs}
             <span class="cfg-icon" title="Has configuration">⚙️</span>
           {/if}
@@ -50,7 +62,7 @@
   <slot />
 
   <slot name="footer" />
-</svelte:element>
+</div>
 
 <style lang="scss">
   @use '../styles/mixins' as mixins;
@@ -60,6 +72,28 @@
     @include mixins.card-accent(var(--border));
     @include mixins.interactive-surface;
     @include mixins.card-selectable();
+
+    &.interactive {
+      position: relative;
+    }
+
+    .card-overlay-btn {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: inherit;
+      background: transparent;
+      cursor: pointer;
+      z-index: 1;
+
+      &:hover {
+        background: transparent;
+        border-color: transparent;
+      }
+    }
 
     &.error {
       @include mixins.card-accent(var(--error));
@@ -106,6 +140,15 @@
       h3 {
         margin: 0;
         flex-grow: 1;
+      }
+
+      a {
+        position: relative;
+        z-index: 2;
+
+        &:hover {
+          color: var(--primary);
+        }
       }
 
       .sg-badge {

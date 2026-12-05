@@ -18,6 +18,7 @@
 <BaseCard
   icon={tweak.icon}
   name={tweak.name}
+  link={tweak.link}
   description={tweak.description}
   {sgState}
   {statusClass}

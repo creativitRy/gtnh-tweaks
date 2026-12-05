@@ -56,6 +56,7 @@ export interface TweakDef {
   group: string;
   id: TweakId;
   name: string;
+  link?: string;
   description: string;
   icon: TweakIcon;
   configs?: Record<string, ConfigSchema>;

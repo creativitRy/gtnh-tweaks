@@ -3,6 +3,7 @@ import { defineTweak, gtnhVersionIds } from '@gtnh-tweaks/core';
 // noinspection JSUnusedGlobalSymbols
 export default defineTweak({
   name: 'PlanNH (Mod)',
+  link: 'https://github.com/GTNewHorizons/PlanNH',
   description: 'In-game flowchart editor to plan out complex recipe chains.',
   icon: {
     kind: 'image',

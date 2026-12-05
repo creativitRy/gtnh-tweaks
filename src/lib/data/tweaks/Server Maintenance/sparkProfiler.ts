@@ -3,6 +3,7 @@ import { defineTweak, gtnhVersionIds } from '@gtnh-tweaks/core';
 // noinspection JSUnusedGlobalSymbols
 export default defineTweak({
   name: 'Spark Profiler (Mod)',
+  link: 'https://github.com/GTNewHorizons/sparkNH',
   description: 'Profiling, debugging and latency/TPS source identification tool.',
   icon: {
     kind: 'image',
