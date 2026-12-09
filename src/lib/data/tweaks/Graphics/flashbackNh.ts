@@ -10,9 +10,9 @@ export default defineTweak({
   followsStargateRules: true,
   filesToDownload: () => [
     {
-      filename: '.minecraft/mods/flashbacknh-0.6.0.jar',
+      filename: '.minecraft/mods/flashbacknh-0.6.3.jar',
       description: 'Mod',
-      url: 'https://github.com/Flurben/FlashbackNH/releases/download/0.6.0/flashbacknh-0.6.0.jar',
+      url: 'https://github.com/Flurben/FlashbackNH/releases/download/0.6.3/flashbacknh-0.6.3.jar',
     },
   ],
   onDownload: async () => {},
