@@ -6,6 +6,12 @@
   outline-offset: 2px;
 }
 
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
 @mixin card {
   background: var(--surface);
   color: var(--text);

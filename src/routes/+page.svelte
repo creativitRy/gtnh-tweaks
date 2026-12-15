@@ -25,9 +25,18 @@
 
   let openGroups: Record<string, boolean> = {};
   let openConfigGroups: Record<string, boolean> = {};
+  let menuOpen = false;
+  let menuToggleEl: HTMLButtonElement | undefined;
 
   function toggleGroup(g: string) {
     openGroups[g] = !openGroups[g];
+  }
+
+  function handleWindowKeydown(e: KeyboardEvent) {
+    if (e.key === 'Escape' && menuOpen) {
+      menuOpen = false;
+      menuToggleEl?.focus();
+    }
   }
 
   $: selectedTweakList = Object.keys($selections)
@@ -96,12 +105,19 @@
   ].sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
 
   $: isPreviewVersion = GTNH_VERSIONS_LOOKUP.get($selectedVersion)?.preview === true;
+  $: if ($zipProgress !== undefined) menuOpen = false;
 
   onMount(() => {
     if (!browser) return;
     let destroyed = false;
     let unsubVersion: (() => void) | undefined;
     let unsubSg: (() => void) | undefined;
+
+    const mobileMedia = window.matchMedia('(max-width: 850px)');
+    const onMobileMediaChange = (e: MediaQueryListEvent) => {
+      if (!e.matches) menuOpen = false;
+    };
+    mobileMedia.addEventListener('change', onMobileMediaChange);
 
     loadFromUrl().then(() => {
       if (destroyed) return;
@@ -125,6 +141,7 @@
 
     return () => {
       destroyed = true;
+      mobileMedia.removeEventListener('change', onMobileMediaChange);
       unsubVersion?.();
       unsubSg?.();
     };
@@ -154,11 +171,24 @@
   />
 </svelte:head>
 
+<svelte:window on:keydown={handleWindowKeydown} />
+
 <div class="app-container">
-  <header>
+  <header class:menu-open={menuOpen}>
     <div class="container header-inner">
       <h1>GTNH Tweaks</h1>
-      <div class="controls">
+      <button
+        type="button"
+        class="menu-toggle"
+        bind:this={menuToggleEl}
+        aria-expanded={menuOpen}
+        aria-controls="header-controls"
+        aria-label="Toggle menu"
+        on:click={() => (menuOpen = !menuOpen)}
+      >
+        <Icon icon="mdi:dots-vertical" width="24" height="24" />
+      </button>
+      <div id="header-controls" class="controls" class:open={menuOpen}>
         <div class="ver-select">
           <label for="version-select">Version:</label>
           {#if isPreviewVersion}
@@ -174,13 +204,15 @@
         <div class="filter-check">
           <label>
             <input type="checkbox" bind:checked={$stargateFilter} />
-            Stargate
-            <a href="https://gtnh.miraheze.org/wiki/Stargate#Discord_Role_Requirements" target="_blank">Ru</a><a
-              href="https://docs.google.com/document/d/1Iww1FNLkCuun6s6LW7Q6_1Z1aldtxYeRxYOeq_P-vK8/edit?tab=t.0"
-              target="_blank"
-            >
-              les
-            </a> (SG) Only
+            <span>
+              Stargate
+              <a href="https://gtnh.miraheze.org/wiki/Stargate#Discord_Role_Requirements" target="_blank">Ru</a><a
+                href="https://docs.google.com/document/d/1Iww1FNLkCuun6s6LW7Q6_1Z1aldtxYeRxYOeq_P-vK8/edit?tab=t.0"
+                target="_blank"
+              >
+                les
+              </a> (SG) Only
+            </span>
           </label>
         </div>
 
@@ -202,11 +234,22 @@
             title="gtnh-tweaks on GitHub"
           >
             <Icon icon="mdi:github" width="25" height="25" />
+            <span class="mobile-label">GitHub</span>
           </a>
         </div>
       </div>
     </div>
   </header>
+
+  {#if menuOpen}
+    <button
+      type="button"
+      class="menu-backdrop"
+      aria-label="Close menu"
+      tabindex="-1"
+      on:click={() => (menuOpen = false)}
+    ></button>
+  {/if}
 
   <main class="grid">
     <section class="panel left">
@@ -361,6 +404,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+
+  .menu-toggle,
+  .mobile-label,
+  .menu-backdrop {
+    display: none;
   }
 
   .ver-select {
@@ -528,5 +577,113 @@
     text-align: center;
     color: var(--text-muted);
     margin-top: 3rem;
+  }
+
+  @include mixins.mobile {
+    header {
+      position: relative;
+      padding-block: 0.75rem;
+
+      &.menu-open {
+        z-index: 100;
+      }
+
+      .controls {
+        display: none;
+
+        &.open {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 1rem;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          max-height: calc(100vh - 4.5rem);
+          max-height: calc(100dvh - 4.5rem);
+          overflow-y: auto;
+          padding: 1rem;
+          background: var(--surface-2);
+          border-bottom: 1px solid var(--border);
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+          z-index: 100;
+        }
+
+        label {
+          margin-right: 0;
+        }
+      }
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+    }
+
+    .menu-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      appearance: none;
+      z-index: 90;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      background: rgba(0, 0, 0, 0.45);
+      cursor: default;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.45);
+        border-color: transparent;
+      }
+    }
+
+    .ver-select {
+      flex-wrap: wrap;
+      gap: 0.4rem 0.5rem;
+
+      .preview-badge {
+        margin-right: 0;
+      }
+
+      select {
+        flex: 1 1 100%;
+      }
+    }
+
+    .preset-select {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .filter-check {
+      label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      input[type='checkbox'] {
+        flex-shrink: 0;
+      }
+    }
+
+    .help-links .icon-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .mobile-label {
+      display: inline;
+    }
   }
 </style>
