@@ -38,7 +38,7 @@
     <div class="controls">
       {#each Object.entries(tweak.configs) as [key, schema] (key)}
         {#key `${tweak.id}-${key}`}
-          <div class="control-group">
+          <div class="control-group" class:checkbox={schema.type === 'checkbox'}>
             <label for={`${tweak.id}-${key}`}>{schema.label}</label>
 
             {#if schema.type === 'checkbox'}
@@ -123,9 +123,16 @@
 
       .slider-row {
         @include mixins.inline-cluster(0.5rem);
+        min-width: 0;
+
+        input[type='range'] {
+          flex: 1;
+          min-width: 0;
+        }
 
         .slider-value {
           display: inline-block;
+          flex-shrink: 0;
           min-width: 4ch;
           text-align: right;
           font-variant-numeric: tabular-nums;
@@ -139,6 +146,7 @@
 
     .err-msg {
       @include mixins.error-text;
+      overflow-wrap: break-word;
     }
   }
 
@@ -157,6 +165,39 @@
     &:hover {
       background: var(--surface-3);
       color: var(--fg);
+    }
+  }
+
+  @include mixins.mobile {
+    .controls .control-group {
+      label {
+        min-width: 0;
+        margin-right: 0;
+        overflow-wrap: break-word;
+      }
+
+      &:not(.checkbox) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+      }
+
+      &.checkbox {
+        gap: 0.5rem;
+
+        input[type='checkbox'] {
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    .clear-btn {
+      margin-left: 0;
+      min-width: 2.25rem;
+      min-height: 2.25rem;
+      padding: 0.45rem;
+      font-size: 1.25rem;
+      flex-shrink: 0;
     }
   }
 </style>

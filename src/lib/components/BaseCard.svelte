@@ -44,13 +44,15 @@
             <span class="cfg-icon" title="Has configuration">⚙️</span>
           {/if}
         </h3>
-        {#if sourceLink}
-          <a href={sourceLink} target="_blank">
-            <Icon icon="material-symbols:code" width="24" height="24" />
-          </a>
-        {/if}
-        <span class="sg-badge" data-status={sgStateDisplay}>SG: {sgStateDisplay}</span>
-        <slot name="header-actions" />
+        <div class="header-meta">
+          {#if sourceLink}
+            <a href={sourceLink} target="_blank">
+              <Icon icon="material-symbols:code" width="24" height="24" />
+            </a>
+          {/if}
+          <span class="sg-badge" data-status={sgStateDisplay}>SG: {sgStateDisplay}</span>
+          <slot name="header-actions" />
+        </div>
       </div>
 
       {#if description}
@@ -110,9 +112,13 @@
 
     .summary {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 0.8rem;
       align-items: stretch;
+    }
+
+    .text-col {
+      min-width: 0;
     }
 
     .icon-col {
@@ -140,6 +146,15 @@
       h3 {
         margin: 0;
         flex-grow: 1;
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+
+      .header-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
       }
 
       a {
@@ -153,6 +168,8 @@
 
       .sg-badge {
         @include mixins.badge();
+        white-space: nowrap;
+        flex-shrink: 0;
 
         &[data-status='Yes'] {
           color: var(--success);
@@ -173,11 +190,44 @@
       @include mixins.muted-text;
       margin-bottom: 1rem;
       white-space: pre-line;
+      overflow-wrap: break-word;
     }
   }
 
   .cfg-icon {
     margin-left: 0.4rem;
     font-size: 1.1rem;
+  }
+
+  @include mixins.mobile {
+    .card {
+      padding: 0.75rem;
+
+      .summary {
+        gap: 0.5rem;
+      }
+
+      .icon-col {
+        width: 2rem;
+      }
+
+      .icon-emoji {
+        font-size: 1.5rem;
+      }
+
+      .header {
+        flex-wrap: wrap;
+        gap: 0.35rem 0.5rem;
+
+        .header-meta {
+          gap: 0.35rem;
+          margin-left: auto;
+        }
+      }
+
+      .desc {
+        margin-bottom: 0.5rem;
+      }
+    }
   }
 </style>
