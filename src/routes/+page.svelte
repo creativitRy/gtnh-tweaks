@@ -97,15 +97,62 @@
 
   $: isPreviewVersion = GTNH_VERSIONS_LOOKUP.get($selectedVersion)?.preview === true;
 
-  onMount(async () => {
+  onMount(() => {
     if (!browser) return;
-    await loadFromUrl();
-    void $selectedVersion;
-    void $stargateFilter;
-    selectedVersion.subscribe(() => updateUrl());
-    stargateFilter.subscribe(() => updateUrl());
+    let destroyed = false;
+    let unsubVersion: (() => void) | undefined;
+    let unsubSg: (() => void) | undefined;
+
+    loadFromUrl().then(() => {
+      if (destroyed) return;
+      let skipVersion = true;
+      unsubVersion = selectedVersion.subscribe(() => {
+        if (skipVersion) {
+          skipVersion = false;
+          return;
+        }
+        updateUrl();
+      });
+      let skipSg = true;
+      unsubSg = stargateFilter.subscribe(() => {
+        if (skipSg) {
+          skipSg = false;
+          return;
+        }
+        updateUrl();
+      });
+    });
+
+    return () => {
+      destroyed = true;
+      unsubVersion?.();
+      unsubSg?.();
+    };
   });
 </script>
+
+<svelte:head>
+  <title>GTNH Tweaks — GregTech: New Horizons Config & Mod Tweaker</title>
+  <meta
+    name="description"
+    content="Customize GregTech: New Horizons (GTNH) for Minecraft. Tweak configs, then download a ready-to-extract zip."
+  />
+  <link rel="canonical" href="https://gtnh-tweaks.ctry.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gtnh-tweaks.ctry.dev/" />
+  <meta property="og:title" content="GTNH Tweaks — GregTech: New Horizons Config & Mod Tweaker" />
+  <meta
+    property="og:description"
+    content="Customize GregTech: New Horizons (GTNH) for Minecraft. Tweak configs, then download a ready-to-extract zip."
+  />
+  <meta property="og:site_name" content="GTNH Tweaks" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="GTNH Tweaks — GregTech: New Horizons Config & Mod Tweaker" />
+  <meta
+    name="twitter:description"
+    content="Customize GregTech: New Horizons (GTNH) for Minecraft. Tweak configs, then download a ready-to-extract zip."
+  />
+</svelte:head>
 
 <div class="app-container">
   <header>
@@ -168,22 +215,20 @@
       </div>
       {#each leftGroupEntries as [group, groupTweaks] (group)}
         <div class="accordion">
-          <button class="acc-header" on:click={() => toggleGroup(group)}>
+          <button class="acc-header" aria-expanded={!!openGroups[group]} on:click={() => toggleGroup(group)}>
             {group}
             <span class="arrow">{openGroups[group] ? '▼' : '▶'}</span>
           </button>
 
-          {#if openGroups[group]}
-            <div class="acc-body">
-              {#each [...groupTweaks].sort((a, b) => a.name
-                  .toLowerCase()
-                  .localeCompare(b.name.toLowerCase())) as tweak (tweak.id)}
-                {#if !$stargateFilter || tweak.followsStargateRules !== false}
-                  <TweakCard {tweak} on:click={() => toggleTweak(tweak.id)} />
-                {/if}
-              {/each}
-            </div>
-          {/if}
+          <div class="acc-body" hidden={!openGroups[group]}>
+            {#each [...groupTweaks].sort((a, b) => a.name
+                .toLowerCase()
+                .localeCompare(b.name.toLowerCase())) as tweak (tweak.id)}
+              {#if !$stargateFilter || tweak.followsStargateRules !== false}
+                <TweakCard {tweak} on:click={() => toggleTweak(tweak.id)} />
+              {/if}
+            {/each}
+          </div>
         </div>
       {/each}
     </section>
@@ -436,6 +481,10 @@
 
     .acc-body {
       padding: 0.5rem 0;
+
+      &[hidden] {
+        display: none;
+      }
     }
   }
 

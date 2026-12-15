@@ -5,7 +5,6 @@
 </script>
 
 <svelte:head>
-  <title>GTNH Tweaks</title>
   <link rel="icon" href="https://www.gtnewhorizons.com/favicon.svg" />
 </svelte:head>
 

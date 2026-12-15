@@ -11,6 +11,11 @@
   }
 </script>
 
+<svelte:head>
+  <title>Compute Patch — GTNH Tweaks</title>
+  <meta name="robots" content="noindex" />
+</svelte:head>
+
 <div class="layout">
   <div class="panel">
     <p>Prev</p>

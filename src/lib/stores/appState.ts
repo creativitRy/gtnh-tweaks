@@ -12,11 +12,16 @@ import {
   type VersionId,
 } from '@gtnh-tweaks/core';
 import { browser } from '$app/env';
-import { saveAs } from 'file-saver';
 import { goto } from '$app/navigation';
 import { tick } from 'svelte';
-import brotliPromise from 'brotli-wasm';
+import type { BrotliWasmType } from 'brotli-wasm';
 import { base64ToBytes, bytesToBase64 } from 'byte-base64';
+
+let brotliPromise: Promise<BrotliWasmType> | undefined;
+function getBrotli(): Promise<BrotliWasmType> {
+  brotliPromise ??= import('brotli-wasm').then(m => m.default);
+  return brotliPromise;
+}
 
 export const selectedVersion = writable<VersionId>(DEFAULT_VERSION_ID);
 export const stargateFilter = writable<boolean>(false);
@@ -111,7 +116,7 @@ const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder('utf-8');
 async function updateUrlImpl(s: SelectedTweaksMap, v: string, sg: boolean): Promise<void> {
   const json = JSON.stringify(s);
-  const brotli = await brotliPromise;
+  const brotli = await getBrotli();
   const compressedBrotli = bytesToBase64(brotli.compress(textEncoder.encode(json), { quality: 11 }));
   // const compressed = LZString.compressToEncodedURIComponent(json);
   // console.log(compressedBrotli.length, compressed.length);
@@ -138,7 +143,7 @@ export async function loadFromUrl() {
 
   const q = params.get('q');
   if (q) {
-    const brotli = await brotliPromise;
+    const brotli = await getBrotli();
     try {
       const json = textDecoder.decode(brotli.decompress(base64ToBytes(q)));
       // const json = LZString.decompressFromEncodedURIComponent(q);
@@ -175,6 +180,7 @@ export async function download(version: string, selections: SelectedTweaksMap) {
     zipProgress.set(PART1_PROGRESS);
     const blob = await downloadCtx.generate(zipProgress, PART1_PROGRESS);
     zipProgress.set(1);
+    const { saveAs } = await import('file-saver');
     saveAs(blob, 'gtnh-tweaks.zip');
   } catch (e) {
     console.error(e);
