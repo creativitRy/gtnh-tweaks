@@ -11,7 +11,7 @@ export default defineTweak({
     src: 'https://media.forgecdn.net/avatars/thumbnails/308/38/256/256/637390518698344085.png',
     alt: 'WorldEdit',
   },
-  supportedVersions: [gtnhVersionIds.v2_9_0, gtnhVersionIds.v2_9_2],
+  supportedVersions: [gtnhVersionIds.v2_9_0, gtnhVersionIds.v2_9_2, gtnhVersionIds.v2_9_3],
   followsStargateRules: true,
   configs: {
     showGui: {

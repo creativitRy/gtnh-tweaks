@@ -6,7 +6,7 @@ export default defineTweak({
   link: 'https://github.com/Flurben/SimpleVoiceChat-NH',
   description: 'Proximity voice chat.',
   icon: { kind: 'emoji', value: '🎤' },
-  supportedVersions: [gtnhVersionIds.v2_9_0, gtnhVersionIds.v2_9_2],
+  supportedVersions: [gtnhVersionIds.v2_9_0, gtnhVersionIds.v2_9_2, gtnhVersionIds.v2_9_3],
   followsStargateRules: true,
   filesToDownload: () => [
     {

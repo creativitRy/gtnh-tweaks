@@ -1,5 +1,11 @@
 import { defineTweak, gtnhVersionIds } from '@gtnh-tweaks/core';
 
+function getJourneyMapVersion(version: string): string {
+  if (version === gtnhVersionIds.v2_9_3) return '5.2.24';
+  if (version === gtnhVersionIds.v2_9_0 || version === gtnhVersionIds.v2_9_2) return '5.2.23';
+  return '5.2.10';
+}
+
 // noinspection JSUnusedGlobalSymbols
 export default defineTweak({
   name: 'JourneyMap Unlimited',
@@ -18,30 +24,23 @@ export default defineTweak({
     gtnhVersionIds.v2_8_4,
     gtnhVersionIds.v2_9_0,
     gtnhVersionIds.v2_9_2,
+    gtnhVersionIds.v2_9_3,
   ],
   followsStargateRules: true,
   filesToDownload: version => {
-    if (version === gtnhVersionIds.v2_9_0 || version === gtnhVersionIds.v2_9_2) {
-      return [
-        {
-          filename: '.minecraft/mods/journeymap-1.7.10-5.2.23-unlimited.jar',
-          description: 'Mod',
-          url: 'https://github.com/TeamJM/journeymap-legacy/releases/download/5.2.23/journeymap-1.7.10-5.2.23-unlimited.jar',
-        },
-      ];
-    }
-
+    const jmVersion = getJourneyMapVersion(version);
+    const url =
+      jmVersion === '5.2.10'
+        ? 'https://cdn.modrinth.com/data/lfHFW1mp/versions/MO9cf9Ur/journeymap-1.7.10-5.2.10-unlimited.jar'
+        : `https://github.com/TeamJM/journeymap-legacy/releases/download/${jmVersion}/journeymap-1.7.10-${jmVersion}-unlimited.jar`;
     return [
       {
-        filename: '.minecraft/mods/journeymap-1.7.10-5.2.10-unlimited.jar',
+        filename: `.minecraft/mods/journeymap-1.7.10-${jmVersion}-unlimited.jar`,
         description: 'Mod',
-        url: 'https://cdn.modrinth.com/data/lfHFW1mp/versions/MO9cf9Ur/journeymap-1.7.10-5.2.10-unlimited.jar',
+        url,
       },
     ];
   },
-  filesToDelete: version =>
-    version === gtnhVersionIds.v2_9_0 || version === gtnhVersionIds.v2_9_2
-      ? ['.minecraft/mods/journeymap-1.7.10-5.2.23-fairplay.jar']
-      : ['.minecraft/mods/journeymap-1.7.10-5.2.10-fairplay.jar'],
+  filesToDelete: version => [`.minecraft/mods/journeymap-1.7.10-${getJourneyMapVersion(version)}-fairplay.jar`],
   onDownload: async () => {},
 });

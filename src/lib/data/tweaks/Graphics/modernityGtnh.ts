@@ -18,21 +18,25 @@ export default defineTweak({
     gtnhVersionIds.v2_8_4,
     gtnhVersionIds.v2_9_0,
     gtnhVersionIds.v2_9_2,
+    gtnhVersionIds.v2_9_3,
   ],
   followsStargateRules: true,
   filesToDownload: version => {
-    if (version === gtnhVersionIds.v2_9_0 || version === gtnhVersionIds.v2_9_2) {
-      const myCtmLibJar = version === gtnhVersionIds.v2_9_0 ? 'MyCTMLib-1.4.7-290.jar' : 'MyCTMLib-1.5.0-292.jar';
+    if (version === gtnhVersionIds.v2_9_0 || version === gtnhVersionIds.v2_9_2 || version === gtnhVersionIds.v2_9_3) {
+      const ctmRelease =
+        version === gtnhVersionIds.v2_9_0
+          ? { tag: 'weekly-29x-2026-11-30', jar: 'MyCTMLib-1.4.7-290.jar' }
+          : { tag: 'weekly-29x-2026-12-14', jar: 'MyCTMLib-1.5.2-292.jar' };
       return [
         {
-          filename: '.minecraft/resourcepacks/Modernity-29x-889f696.zip',
+          filename: '.minecraft/resourcepacks/Modernity-29x-6305996.zip',
           description: 'Resourcepack',
-          url: 'https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-12-07/Modernity-29x-889f696.zip',
+          url: 'https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-12-14/Modernity-29x-6305996.zip',
         },
         {
-          filename: `.minecraft/mods/${myCtmLibJar}`,
+          filename: `.minecraft/mods/${ctmRelease.jar}`,
           description: 'Connected textures mod',
-          url: `https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/weekly-29x-2026-12-07/${myCtmLibJar}`,
+          url: `https://github.com/ModernityGTNH/Modernity-GTNH/releases/download/${ctmRelease.tag}/${ctmRelease.jar}`,
         },
       ];
     }

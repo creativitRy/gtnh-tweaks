@@ -15,6 +15,7 @@ export default defineTweak({
     gtnhVersionIds.v2_8_4,
     gtnhVersionIds.v2_9_0,
     gtnhVersionIds.v2_9_2,
+    gtnhVersionIds.v2_9_3,
   ],
   followsStargateRules: true,
   configs: {

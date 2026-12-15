@@ -17,9 +17,9 @@ export default defineTweak({
   followsStargateRules: true,
   filesToDownload: () => [
     {
-      filename: '.minecraft/mods/sharedprospecting-2.0.3.jar',
+      filename: '.minecraft/mods/sharedprospecting-2.0.4.jar',
       description: 'Mod',
-      url: 'https://github.com/Lyfts/SharedProspecting/releases/download/2.0.3/sharedprospecting-2.0.3.jar',
+      url: 'https://github.com/Lyfts/SharedProspecting/releases/download/2.0.4/sharedprospecting-2.0.4.jar',
     },
   ],
   onDownload: async () => {},

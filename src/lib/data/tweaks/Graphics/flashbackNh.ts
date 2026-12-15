@@ -6,13 +6,13 @@ export default defineTweak({
   link: 'https://github.com/Flurben/FlashbackNH',
   description: 'Record your gameplay, play it back, and create cinematic shots (like replay mod).',
   icon: { kind: 'emoji', value: '🎥' },
-  supportedVersions: [gtnhVersionIds.v2_9_0, gtnhVersionIds.v2_9_2],
+  supportedVersions: [gtnhVersionIds.v2_9_0, gtnhVersionIds.v2_9_2, gtnhVersionIds.v2_9_3],
   followsStargateRules: true,
   filesToDownload: () => [
     {
-      filename: '.minecraft/mods/flashbacknh-0.6.3.jar',
+      filename: '.minecraft/mods/flashbacknh-0.6.4.jar',
       description: 'Mod',
-      url: 'https://github.com/Flurben/FlashbackNH/releases/download/0.6.3/flashbacknh-0.6.3.jar',
+      url: 'https://github.com/Flurben/FlashbackNH/releases/download/0.6.4/flashbacknh-0.6.4.jar',
     },
   ],
   onDownload: async () => {},

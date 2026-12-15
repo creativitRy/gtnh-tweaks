@@ -15,6 +15,7 @@ export default defineTweak({
     gtnhVersionIds.v2_8_4,
     gtnhVersionIds.v2_9_0,
     gtnhVersionIds.v2_9_2,
+    gtnhVersionIds.v2_9_3,
   ],
   followsStargateRules: true,
   configs: {
@@ -29,7 +30,9 @@ export default defineTweak({
   },
   onDownload: async (config, downloadCtx) => {
     const patch =
-      downloadCtx.version === gtnhVersionIds.v2_9_0 || downloadCtx.version === gtnhVersionIds.v2_9_2
+      downloadCtx.version === gtnhVersionIds.v2_9_0 ||
+      downloadCtx.version === gtnhVersionIds.v2_9_2 ||
+      downloadCtx.version === gtnhVersionIds.v2_9_3
         ? `Index: .minecraft/serverutilities/serverutilities.cfg
 ===================================================================
 --- .minecraft/serverutilities/serverutilities.cfg

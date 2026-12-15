@@ -10,7 +10,7 @@ export default defineTweak({
     src: 'https://raw.githubusercontent.com/GTNewHorizons/PlanNH/master/src/main/resources/plannhlogo.png',
     alt: 'PlanNH',
   },
-  supportedVersions: [gtnhVersionIds.v2_9_0, gtnhVersionIds.v2_9_2],
+  supportedVersions: [gtnhVersionIds.v2_9_0, gtnhVersionIds.v2_9_2, gtnhVersionIds.v2_9_3],
   followsStargateRules: true,
   configs: {
     openInSeparateWindow: {
@@ -21,9 +21,9 @@ export default defineTweak({
   },
   filesToDownload: (_version, config) => [
     {
-      filename: '.minecraft/mods/plannh-0.3.6.jar',
+      filename: '.minecraft/mods/plannh-0.4.0.jar',
       description: 'Mod',
-      url: 'https://github.com/GTNewHorizons/PlanNH/releases/download/0.3.6/plannh-0.3.6.jar',
+      url: 'https://github.com/GTNewHorizons/PlanNH/releases/download/0.4.0/plannh-0.4.0.jar',
     },
     ...(config.openInSeparateWindow
       ? [

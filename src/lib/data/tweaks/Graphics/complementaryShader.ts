@@ -18,10 +18,11 @@ export default defineTweak({
     gtnhVersionIds.v2_8_4,
     gtnhVersionIds.v2_9_0,
     gtnhVersionIds.v2_9_2,
+    gtnhVersionIds.v2_9_3,
   ],
   followsStargateRules: true,
   filesToDownload: version => {
-    if (version === gtnhVersionIds.v2_9_0 || version === gtnhVersionIds.v2_9_2) {
+    if (version === gtnhVersionIds.v2_9_0 || version === gtnhVersionIds.v2_9_2 || version === gtnhVersionIds.v2_9_3) {
       return [
         {
           filename: '.minecraft/shaderpacks/ComplementaryReimagined_r5.9.3.zip',
@@ -41,7 +42,9 @@ export default defineTweak({
   },
   onDownload: async (_config, downloadCtx) => {
     downloadCtx.createRawFile(
-      downloadCtx.version === gtnhVersionIds.v2_9_0 || downloadCtx.version === gtnhVersionIds.v2_9_2
+      downloadCtx.version === gtnhVersionIds.v2_9_0 ||
+        downloadCtx.version === gtnhVersionIds.v2_9_2 ||
+        downloadCtx.version === gtnhVersionIds.v2_9_3
         ? '.minecraft/shaderpacks/ComplementaryReimagined_r5.9.3.zip.txt'
         : '.minecraft/shaderpacks/ComplementaryReimagined_r5.6.1.zip.txt',
       `ATM_COLOR_MULTS=true
