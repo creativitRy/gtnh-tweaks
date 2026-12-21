@@ -332,7 +332,13 @@
 
         <div class="config-list">
           {#if selectedTweakList.length === 0}
-            <div class="empty-state">Select tweaks from the left menu.</div>
+            <div class="empty-state">
+              <p>
+                Customize your <strong>GregTech: New Horizons (GTNH)</strong> Minecraft modpack with quality-of-life tweaks,
+                recommended template config changes, and optional mods.
+              </p>
+              <p>Select tweaks from the left menu to configure and generate a custom zip.</p>
+            </div>
           {:else}
             {#each selectedGroupEntries as [group, groupTweaks] (group)}
               <div class="accordion">
@@ -641,9 +647,15 @@
   }
 
   .empty-state {
-    text-align: center;
+    text-align: left;
     color: var(--text-muted);
     margin-top: 3rem;
+    max-width: 37rem;
+    margin-inline: auto;
+
+    p {
+      margin: 0 0 0.75rem;
+    }
   }
 
   @include mixins.mobile {
